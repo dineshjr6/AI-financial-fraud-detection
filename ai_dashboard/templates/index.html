@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cross-Border Payments AI Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/css/style.css" rel="stylesheet">
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg bg-light border-bottom sticky-top">
+      <div class="container-fluid">
+        <a class="navbar-brand fw-bold" href="#">🌐 Cross-Border AI</a>
+      </div>
+    </nav>
+
+    <main class="container-fluid my-3">
+      <div class="row g-3">
+        <div class="col-12 col-xl-3">
+          <div class="card shadow-sm h-100">
+            <div class="card-body">
+              <h5 class="card-title">Filters</h5>
+              <div class="row g-2">
+                <div class="col-6">
+                  <label class="form-label">From</label>
+                  <input type="date" id="fromDate" class="form-control">
+                </div>
+                <div class="col-6">
+                  <label class="form-label">To</label>
+                  <input type="date" id="toDate" class="form-control">
+                </div>
+                <div class="col-6">
+                  <label class="form-label">Origin</label>
+                  <select id="origin" class="form-select"></select>
+                </div>
+                <div class="col-6">
+                  <label class="form-label">Destination</label>
+                  <select id="dest" class="form-select"></select>
+                </div>
+                <div class="col-6">
+                  <label class="form-label">Provider</label>
+                  <select id="provider" class="form-select"></select>
+                </div>
+                <div class="col-6">
+                  <label class="form-label">Method</label>
+                  <select id="method" class="form-select"></select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Status</label>
+                  <select id="status" class="form-select">
+                    <option value="">All</option>
+                    <option>completed</option>
+                    <option>failed</option>
+                    <option>pending</option>
+                  </select>
+                </div>
+                <div class="col-12 d-grid mt-2">
+                  <button id="applyFilters" class="btn btn-primary">Apply</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-xl-9">
+          <div class="row g-3">
+            <div class="col-12">
+              <div class="row g-3">
+                <div class="col-6 col-lg-3">
+                  <div class="card kpi shadow-sm">
+                    <div class="card-body">
+                      <div class="kpi-label">Total Volume</div>
+                      <div class="kpi-value" id="kpiVolume">--</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                  <div class="card kpi shadow-sm">
+                    <div class="card-body">
+                      <div class="kpi-label">Avg Fee %</div>
+                      <div class="kpi-value" id="kpiFeePct">--</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                  <div class="card kpi shadow-sm">
+                    <div class="card-body">
+                      <div class="kpi-label">Avg FX Spread (bps)</div>
+                      <div class="kpi-value" id="kpiSpread">--</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                  <div class="card kpi shadow-sm">
+                    <div class="card-body">
+                      <div class="kpi-label">Success Rate</div>
+                      <div class="kpi-value" id="kpiSuccess">--</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <div class="card shadow-sm">
+                <div class="card-body">
+                  <h5 class="card-title">Volume & Fees Over Time</h5>
+                  <canvas id="tsChart"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-lg-6">
+              <div class="card shadow-sm">
+                <div class="card-body">
+                  <h5 class="card-title">Top Corridors</h5>
+                  <canvas id="corridorChart"></canvas>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 col-lg-6">
+              <div class="card shadow-sm">
+                <div class="card-body">
+                  <h5 class="card-title">Providers by Volume</h5>
+                  <canvas id="providerChart"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <div class="card shadow-sm">
+                <div class="card-body">
+                  <h5 class="card-title">AI Insights</h5>
+                  <div id="insights" class="small"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <div class="card shadow-sm">
+                <div class="card-body table-responsive">
+                  <h5 class="card-title">Potential Anomalies</h5>
+                  <table class="table table-sm align-middle">
+                    <thead>
+                      <tr>
+                        <th>Payment ID</th><th>Date</th><th>Corridor</th><th>Amount</th>
+                        <th>Fee</th><th>Spread bps</th><th>Delay h</th><th>Status</th><th>Score</th>
+                      </tr>
+                    </thead>
+                    <tbody id="anomalyRows"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="/static/js/dashboard.js"></script>
+  </body>
+</html>

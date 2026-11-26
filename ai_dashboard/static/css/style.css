@@ -1,0 +1,4 @@
+.kpi { border-left: 6px solid rgba(0,0,0,.075); }
+.kpi-label { font-size: 0.9rem; color: #666; }
+.kpi-value { font-size: 1.4rem; font-weight: 700; }
+.table td, .table th { white-space: nowrap; }
